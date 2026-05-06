@@ -1,0 +1,55 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "DM Serif Display", ui-serif, serif;
+  --font-mono: "DM Mono", ui-monospace, monospace;
+
+  --color-navy-900: #0F2854;
+  --color-navy-700: #1C4D8D;
+  --color-navy-500: #4988C4;
+  --color-navy-200: #BDE8F5;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: color-mix(in srgb, var(--color-navy-200) 15%, white);
+}
+
+button {
+  @apply cursor-pointer
+}
+
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+  opacity: 0.8;
+  height: 28px;
+  width: 14px;
+  margin-right: 2px;
+  cursor: pointer;
+  transition: opacity 0.15s;
+  filter: invert(15%) sepia(35%) saturate(1200%) hue-rotate(205deg) brightness(30%);
+}
+
+input[type="number"]::-webkit-inner-spin-button:hover,
+input[type="number"]::-webkit-outer-spin-button:hover {
+  opacity: 0.8;
+}
+
+input[type="number"]:focus::-webkit-inner-spin-button,
+input[type="number"]:focus::-webkit-outer-spin-button {
+  opacity: 0.6;
+}
+
+input[type="number"] {
+  -moz-appearance: textfield;
+}
+
+input[type="number"]::-moz-number-spin-box {
+  opacity: 0.4;
+  transition: opacity 0.15s;
+}
+
+input[type="number"]::-moz-number-spin-box:hover {
+  opacity: 0.8;
+}
