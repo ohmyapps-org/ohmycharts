@@ -8,6 +8,7 @@ import { DailyInput } from './components/DailyInput'
 import { PracticePanel } from './components/PracticePanel'
 import { TrackSidebar } from './components/TrackSidebar'
 import { CompareView } from './components/CompareView'
+import { GitHubPanel } from './components/GitHubPanel'
 import {
   loadTracks,
   saveTracks,
@@ -28,6 +29,7 @@ const TABS: { mode: AppMode; label: string }[] = [
   { mode: 'manual', label: 'Manual' },
   { mode: 'stories', label: 'Stories' },
   { mode: 'practice', label: 'Practice' },
+  { mode: 'github', label: 'GitHub' },
 ]
 
 let trackCounter = loadTracks().length + 1
@@ -259,6 +261,8 @@ export default function App() {
       <main className="max-w-5xl mx-auto px-6 py-8 space-y-6">
         {showCompare ? (
           <CompareView tracks={tracks} onLoadTrack={selectTrack} />
+        ) : mode === 'github' ? (
+          <GitHubPanel />
         ) : showForm ? (
           <>
             <section className="bg-white rounded-xl shadow-sm border border-navy-200/40 p-6">

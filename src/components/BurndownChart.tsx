@@ -14,11 +14,13 @@ const WIDTH = 700
 const HEIGHT = 400
 
 function scaleX(day: number, maxDays: number): number {
+  if (maxDays <= 0) return MARGIN.left
   return MARGIN.left + (day / maxDays) * (WIDTH - MARGIN.left - MARGIN.right)
 }
 
 function scaleY(value: number, maxPoints: number): number {
-  return MARGIN.top + (1 - value / maxPoints) * (HEIGHT - MARGIN.top - MARGIN.bottom)
+  const range = maxPoints > 0 ? maxPoints : 1
+  return MARGIN.top + (1 - value / range) * (HEIGHT - MARGIN.top - MARGIN.bottom)
 }
 
 function buildPath(points: ChartPoint[], maxDays: number, maxPoints: number): string {
@@ -32,6 +34,7 @@ function buildPath(points: ChartPoint[], maxDays: number, maxPoints: number): st
 }
 
 function yTicks(maxPoints: number): number[] {
+  if (maxPoints <= 0) return [0]
   const step = Math.max(1, Math.ceil(maxPoints / 5 / 10) * 10)
   const ticks: number[] = []
   for (let v = 0; v <= maxPoints; v += step) {

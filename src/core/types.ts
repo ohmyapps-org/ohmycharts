@@ -37,7 +37,7 @@ export interface ScoreResult {
   label: string
 }
 
-export type AppMode = 'manual' | 'stories' | 'practice'
+export type AppMode = 'manual' | 'stories' | 'practice' | 'github'
 
 export interface Track {
   id: string
@@ -57,4 +57,75 @@ export interface SeriesLine {
   label: string
   points: ChartPoint[]
   color: string
+}
+
+// === GitHub Projects v2 Integration ===
+
+export interface GitHubProjectSummary {
+  id: string
+  title: string
+  url: string
+  createdAt: string
+  source: 'personal' | `org:${string}`
+}
+
+export interface GitHubIteration {
+  id: string
+  title: string
+  startDate: string
+  duration: number
+}
+
+export interface GitHubSizeOption {
+  id: string
+  name: string
+  storyPoints: number
+}
+
+export interface GitHubProjectConfig {
+  id: string
+  title: string
+  url: string
+  createdAt: string
+  iterations: GitHubIteration[]
+  sizeOptions: GitHubSizeOption[]
+  sizeFieldId: string
+  statusFieldId: string | null
+}
+
+export interface BurndownSeries {
+  ideal: number[]
+  actual: number[]
+  expected: number[]
+}
+
+export interface SprintBurndown {
+  sprintId: string
+  sprintName: string
+  startDate: string
+  endDate: string
+  totalPoints: number
+  series: BurndownSeries
+  warnings: string[]
+}
+
+export interface ProcessedSprintItem {
+  id: string
+  title: string
+  points: number
+  completedAt: string | null
+  dayCompleted: number | null
+}
+
+export interface CompletedSprintStats {
+  totalPoints: number
+  completedPoints: number
+  durationDays: number
+}
+
+export interface UnassignedItemInfo {
+  title: string
+  points: number
+  isDone: boolean
+  iterationId: string | null
 }
