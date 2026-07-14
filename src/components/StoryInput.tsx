@@ -1,30 +1,30 @@
-import type { Story } from '../core/types'
+import type { Story } from "../core/types";
 
 interface StoryInputProps {
-  stories: Story[]
-  onChange: (stories: Story[]) => void
-  readonly?: boolean
+  stories: Story[];
+  onChange: (stories: Story[]) => void;
+  readonly?: boolean;
 }
 
 export function StoryInput({ stories, onChange, readonly = false }: StoryInputProps) {
   const addStory = () => {
     const next: Story = {
       id: crypto.randomUUID(),
-      title: '',
+      title: "",
       points: 1,
-    }
-    onChange([...stories, next])
-  }
+    };
+    onChange([...stories, next]);
+  };
 
   const removeStory = (id: string) => {
-    onChange(stories.filter((s) => s.id !== id))
-  }
+    onChange(stories.filter((s) => s.id !== id));
+  };
 
   const updateStory = (id: string, update: Partial<Story>) => {
-    onChange(stories.map((s) => (s.id === id ? { ...s, ...update } : s)))
-  }
+    onChange(stories.map((s) => (s.id === id ? { ...s, ...update } : s)));
+  };
 
-  const total = stories.reduce((s, st) => s + st.points, 0)
+  const total = stories.reduce((s, st) => s + st.points, 0);
 
   return (
     <div className="space-y-3">
@@ -57,7 +57,9 @@ export function StoryInput({ stories, onChange, readonly = false }: StoryInputPr
                 type="number"
                 min={1}
                 value={story.points}
-                onChange={(e) => updateStory(story.id, { points: Math.max(1, Number(e.target.value)) })}
+                onChange={(e) =>
+                  updateStory(story.id, { points: Math.max(1, Number(e.target.value)) })
+                }
                 className="w-20 border border-navy-200 rounded-lg px-2 py-2.5 text-sm font-mono text-center focus:outline-none focus:ring-2 focus:ring-navy-500 focus:border-transparent transition-shadow duration-150"
               />
             )}
@@ -71,7 +73,12 @@ export function StoryInput({ stories, onChange, readonly = false }: StoryInputPr
               aria-label="Remove story"
             >
               <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
-                <path d="M4 4L12 12M12 4L4 12" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+                <path
+                  d="M4 4L12 12M12 4L4 12"
+                  stroke="currentColor"
+                  strokeWidth="1.5"
+                  strokeLinecap="round"
+                />
               </svg>
             </button>
           )}
@@ -93,5 +100,5 @@ export function StoryInput({ stories, onChange, readonly = false }: StoryInputPr
         )}
       </div>
     </div>
-  )
+  );
 }

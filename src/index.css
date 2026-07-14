@@ -5,10 +5,10 @@
   --font-serif: "DM Serif Display", ui-serif, serif;
   --font-mono: "DM Mono", ui-monospace, monospace;
 
-  --color-navy-900: #0F2854;
-  --color-navy-700: #1C4D8D;
-  --color-navy-500: #4988C4;
-  --color-navy-200: #BDE8F5;
+  --color-navy-900: #0f2854;
+  --color-navy-700: #1c4d8d;
+  --color-navy-500: #4988c4;
+  --color-navy-200: #bde8f5;
 }
 
 body {
@@ -17,7 +17,7 @@ body {
 }
 
 button {
-  @apply cursor-pointer
+  @apply cursor-pointer;
 }
 
 input[type="number"]::-webkit-inner-spin-button,
